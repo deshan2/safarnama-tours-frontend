@@ -1,0 +1,347 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --color-deep-navy: #002358;
+  --color-royal-sky: #04439A;
+  --color-alpine-blue: #0D5DA7;
+  --color-horizon-mist: #8BA6C0;
+  --color-mountain-slate: #576277;
+  --color-lake-teal: #578398;
+  --color-meadow-green: #6F8B3A;
+  --color-forest-green: #3B4523;
+  --color-autumn-gold: #B6AA4E;
+  --color-snow-white: #F9FDFD;
+  --color-ink: #0B1E38;
+  --color-cloud-tint: #EAF1F8;
+
+  --color-success: #4F8A3C;
+  --color-warning: #D9A82B;
+  --color-error: #C0392B;
+  --color-information: #578398;
+
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Lato", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-snow-white);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button {
+  font-family: var(--font-heading);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-alpine-blue);
+  color: var(--color-snow-white);
+}
+
+.container {
+  width: min(100% - 48px, 1320px);
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 100px;
+}
+
+.section-light {
+  background: var(--color-snow-white);
+}
+
+.section-tint {
+  background: var(--color-cloud-tint);
+}
+
+.section-dark {
+  background: var(--color-deep-navy);
+  color: var(--color-snow-white);
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 35, 88, 0.55) 0%,
+    rgba(0, 35, 88, 0) 45%,
+    rgba(11, 30, 56, 0.60) 100%
+  );
+}
+
+.primary-pill {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-snow-white);
+  padding: 0 24px;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.primary-pill:hover {
+  background: var(--color-alpine-blue);
+  color: var(--color-snow-white);
+}
+
+.outline-pill {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-snow-white);
+  border-radius: 999px;
+  padding: 0 22px;
+  color: var(--color-snow-white);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.outline-pill:hover {
+  background: var(--color-snow-white);
+  color: var(--color-deep-navy);
+}
+
+.arrow-circle {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-snow-white);
+  border-radius: 50%;
+  color: var(--color-snow-white);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.arrow-circle:hover {
+  background: var(--color-snow-white);
+  color: var(--color-deep-navy);
+}
+
+.travel-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-snow-white);
+  box-shadow: 0 10px 30px rgba(0, 35, 88, 0.12);
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--color-horizon-mist);
+  border-radius: 12px;
+  background: var(--color-snow-white);
+  padding: 12px 16px;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: var(--color-alpine-blue);
+  box-shadow: 0 0 0 2px rgba(13, 93, 167, 0.18);
+}
+
+html[lang="ur"] body {
+  font-family: "Noto Nastaliq Urdu", var(--font-body);
+}
+
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3,
+html[lang="ur"] button {
+  font-family: "Noto Nastaliq Urdu", var(--font-heading);
+}
+
+html[lang="ar"] body {
+  font-family: "Cairo", var(--font-body);
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] button {
+  font-family: "Cairo", var(--font-heading);
+}
+
+[data-reveal] {
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  .container {
+    width: min(100% - 32px, 1320px);
+  }
+
+  .section-padding {
+    padding-block: 64px;
+  }
+}
+
+html[lang="ur"],
+html[lang="ur"] body {
+  font-family: "Noto Nastaliq Urdu", serif;
+}
+
+html[lang="ar"],
+html[lang="ar"] body {
+  font-family: "Cairo", sans-serif;
+}
+
+html[lang="ur"] input,
+html[lang="ur"] select,
+html[lang="ur"] button,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] button {
+  font: inherit;
+}
+
+
+html[lang="ur"] body,
+html[lang="ur"] button,
+html[lang="ur"] input,
+html[lang="ur"] textarea,
+html[lang="ur"] select {
+  font-family: "Noto Nastaliq Urdu", serif;
+  line-height: 2.05;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] button,
+html[lang="ar"] input,
+html[lang="ar"] textarea,
+html[lang="ar"] select {
+  font-family: "Cairo", sans-serif;
+}
+
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(13, 93, 167, 0.55);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  h1 { font-size: 36px; }
+  h2 { font-size: 28px; }
+  h3 { font-size: 19px; }
+  .section-padding { padding-block: 64px; }
+  .container { width: min(100% - 32px, 1320px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

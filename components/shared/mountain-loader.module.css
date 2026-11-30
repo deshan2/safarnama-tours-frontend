@@ -1,0 +1,181 @@
+.screen {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  place-items: center;
+  background: #002358;
+  color: #F9FDFD;
+}
+
+.skyGlow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 72% 42%, rgba(87, 131, 152, .2), transparent 42%),
+    linear-gradient(180deg, #002358 0%, #04439A 65%, #0B1E38 100%);
+}
+
+.scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(90%, 420px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translateY(-12px);
+}
+
+.brandMark {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  place-items: center;
+  border: 1px solid rgba(249, 253, 253, .65);
+  border-radius: 50%;
+  background: rgba(0, 35, 88, .22);
+  box-shadow: 0 0 35px rgba(182, 170, 78, .15);
+}
+
+.brandIcon {
+  color: #F9FDFD;
+  font-family: "Montserrat", sans-serif;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.brandName {
+  margin: 0;
+  color: #F9FDFD;
+  font-family: "Montserrat", sans-serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: .34em;
+  text-indent: .34em;
+}
+
+.brandSubtitle {
+  margin-top: 7px;
+  color: #B6AA4E;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .62em;
+  text-indent: .62em;
+}
+
+.loadingLine {
+  position: relative;
+  width: 150px;
+  height: 2px;
+  margin-top: 38px;
+  overflow: hidden;
+  background: rgba(249, 253, 253, .2);
+}
+
+.loadingLine span {
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 45%;
+  height: 100%;
+  background: #B6AA4E;
+  animation: loadingTravel 1.7s ease-in-out infinite;
+}
+
+.loadingText {
+  margin: 15px 0 0;
+  color: #F9FDFD;
+  font-family: "Lato", sans-serif;
+  font-size: 14px;
+  letter-spacing: .08em;
+  opacity: .9;
+}
+
+.tagline {
+  margin: 12px 0 0;
+  color: #8BA6C0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .25em;
+}
+
+.bottomNote {
+  position: absolute;
+  right: 16px;
+  bottom: 30px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: rgba(249, 253, 253, .68);
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .17em;
+}
+
+.noteDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #B6AA4E;
+}
+
+@keyframes loadingTravel {
+  0% {
+    left: -45%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .landscape {
+    width: 170%;
+    max-width: none;
+    left: -35%;
+  }
+
+  .brandName {
+    font-size: 21px;
+  }
+
+  .bottomNote {
+    bottom: 22px;
+    gap: 8px;
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingLine span {
+    animation: none;
+    left: 25%;
+  }
+}

@@ -1,0 +1,2 @@
+import { MessageCircle } from "lucide-react";
+export function WhatsAppFloat(){return <a href="https://wa.me/923001234567?text=Hello%20Safarnama%20Tours%2C%20I%20would%20like%20to%20plan%20a%20trip." target="_blank" rel="noreferrer" aria-label="Chat with Safarnama Tours on WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#3B4523] text-white shadow-xl transition hover:-translate-y-1 hover:bg-[#6F8B3A]"><MessageCircle size={25}/></a>}

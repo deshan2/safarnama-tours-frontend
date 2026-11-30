@@ -1,0 +1,34 @@
+{
+  "name": "@safarnama/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@types/leaflet": "^1.9.23",
+    "clsx": "latest",
+    "framer-motion": "latest",
+    "gsap": "latest",
+    "leaflet": "^1.9.4",
+    "lucide-react": "latest",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-leaflet": "^5.0.0",
+    "tailwind-merge": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "^16.0.0",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  }
+}

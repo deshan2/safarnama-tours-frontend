@@ -1,0 +1,6 @@
+"use client";
+import {useState} from "react";
+import type {DestinationRecord} from "../data/types";
+import {photo} from "@/features/pages/page-data";
+import {SectionTitle} from "@/features/pages/page-ui";
+export function DestinationGallery({place,title}:{place:DestinationRecord;title:string}){const [active,setActive]=useState<string|null>(null);const images=place.gallery?.length?place.gallery:[place.image];return <><section className="section-tint py-16"><div className="container"><SectionTitle eyebrow="MOMENTS FROM THE JOURNEY" title={title}/><div className="grid grid-cols-2 gap-3 md:grid-cols-4">{images.map((image,index)=><button key={image} onClick={()=>setActive(image)} className={`overflow-hidden rounded-2xl ${index===0?"col-span-2 row-span-2":""}`}><img src={photo(image,900)} alt={`${place.name} travel gallery ${index+1}`} loading="lazy" className="h-full min-h-36 w-full object-cover transition duration-500 hover:scale-105"/></button>)}</div></div></section>{active&&<div role="dialog" aria-modal="true" className="fixed inset-0 z-[80] grid place-items-center bg-[#00152f]/95 p-5" onClick={()=>setActive(null)}><button className="absolute right-6 top-6 text-3xl text-white" aria-label="Close image">×</button><img src={photo(active,1800)} alt={`${place.name} gallery enlarged`} className="max-h-[88vh] max-w-full rounded-2xl object-contain"/></div>}</>}

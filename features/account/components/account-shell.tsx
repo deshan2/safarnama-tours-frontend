@@ -1,0 +1,9 @@
+"use client";
+import type {ReactNode} from "react";
+import Link from "next/link";
+import {CalendarDays,FileText,Heart,LifeBuoy,LogOut,UserRound} from "lucide-react";
+import {SiteHeader} from "@/components/layout/site-header";
+import {SiteFooter} from "@/components/layout/site-footer";
+import {useCopy} from "@/components/shared/use-copy";
+const links=[["dashboard","/account",UserRound],["myBookings","/account/bookings",CalendarDays],["wishlistTitle","/account/wishlist",Heart],["profile","/account/profile",FileText],["supportTickets","/account/support",LifeBuoy]] as const;
+export function AccountShell({title,children}:{title:string;children:ReactNode}){const t=useCopy();return <><SiteHeader/><main><section className="bg-[#EAF1F8] pb-12 pt-32"><div className="container"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#578398]">SAFARNAMA · {t("account")}</p><h1 className="mt-3 text-4xl text-[#002358]">{title}</h1></div></section><div className="container grid gap-8 py-10 lg:grid-cols-[250px_1fr]"><aside className="h-fit rounded-2xl border border-[#D7E1EC] p-4"><div className="mb-5 rounded-xl bg-[#002358] p-4 text-white"><p className="text-xs text-white/60">Welcome back</p><p className="mt-1 font-bold">{t("travellerAccount")}</p></div><nav className="space-y-1">{links.map(([key,href,Icon])=><Link key={href} href={href} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-[#576277] hover:bg-[#EAF1F8] hover:text-[#002358]"><Icon size={16}/>{t(key)}</Link>)}</nav><Link href="/login" className="mt-5 flex items-center gap-3 border-t border-[#D7E1EC] px-4 pt-4 text-xs text-[#8A94A5]"><LogOut size={15}/>Sign out (demo)</Link><p className="mt-3 text-xs leading-6 text-[#8A94A5]">Demo portal · Live customer authentication is not connected.</p></aside><section className="min-w-0">{children}</section></div></main><SiteFooter/></>}

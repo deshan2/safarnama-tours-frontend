@@ -1,0 +1,43 @@
+﻿.admin-theme {
+  color-scheme: dark;
+  min-height: 100vh;
+}
+
+.admin-theme button,
+.admin-theme select,
+.admin-theme input {
+  font: inherit;
+}
+
+.admin-theme select option {
+  background: #101a2b;
+  color: #e2e8f0;
+}
+
+.admin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #26364d transparent;
+}
+
+.admin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: #26364d;
+}
+
+.admin-theme [data-admin-enter] {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-theme *,
+  .admin-theme *::before,
+  .admin-theme *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
