@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
 import type { Destination } from "@/types/destination";
 import { useCurrency } from "@/hooks/use-currency";
@@ -60,13 +59,7 @@ export function ExploreGrid({
             className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-              <Image
-                src={destination.image}
-                alt={destination.imageAlt[language]}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                className="object-cover transition duration-700 group-hover:scale-105"
-              />
+              <img src={destination.image} alt={destination.imageAlt[language]} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
 
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-slate-950/10" />
 

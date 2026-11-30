@@ -13,7 +13,7 @@ export const text: Record<Lang, Record<string, string>> = {
   }
 };
 
-export const photo = (id: string, width = 1100) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=88`;
+export const photo = (id: string, width = 1100) => id.startsWith("http://") || id.startsWith("https://") ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=88`;
 export const places = [
   { slug:"hunza-valley", name:"Hunza Valley", nameUr:"وادی ہنزہ", nameAr:"وادي هونزا", country:"Pakistan", countryUr:"پاکستان", countryAr:"باكستان", region:"Domestic", season:"Spring · Summer", seasonUr:"بہار · گرما", seasonAr:"الربيع · الصيف", price:185000, days:6, image:"photo-1464822759023-fed622ff2c3b", tag:"Mountain escape", tagUr:"پہاڑی سفر", tagAr:"رحلة جبلية", lat:36.3167, lng:74.65 },
   { slug:"skardu", name:"Skardu & Shangrila", nameUr:"اسکردو اور شنگریلا", nameAr:"سكردو وشانغريلا", country:"Pakistan", countryUr:"پاکستان", countryAr:"باكستان", region:"Domestic", season:"Summer · Autumn", seasonUr:"گرما · خزاں", seasonAr:"الصيف · الخريف", price:215000, days:7, image:"photo-1500530855697-b586d89ba3ee", tag:"Adventure", tagUr:"مہم جوئی", tagAr:"مغامرة", lat:35.2971, lng:75.6333 },

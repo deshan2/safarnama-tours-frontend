@@ -5,6 +5,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useLanguage } from "@/context/language-context";
 import { useCurrency } from "@/hooks/use-currency";
+import { apiRequest } from "@/lib/api";
 
 const quickLinks = [
   { labelKey: "home", href: "/" },
@@ -29,10 +30,13 @@ export function SiteFooter() {
   const { currency } = useCurrency();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-  function subscribe(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubscribed(true);
-    setEmail("");
+  const [subscribeError, setSubscribeError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  async function subscribe(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setSubscribeError(""); setSubmitting(true);
+    try { await apiRequest("/newsletter/subscribe", { method: "POST", body: JSON.stringify({ email: email.trim() }) }); setSubscribed(true); setEmail(""); }
+    catch (error) { setSubscribeError(error instanceof Error ? error.message : "Unable to subscribe right now."); }
+    finally { setSubmitting(false); }
   }
 
   return (
@@ -201,9 +205,10 @@ export function SiteFooter() {
                 aria-label={t("emailPlaceholder" as never) || "Email address"}
                 className="h-12 w-full rounded-xl border border-white/25 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/45 focus:border-white"
               />
-              <button className="h-11 w-full rounded-full bg-white px-5 text-sm font-bold text-[#002358] transition hover:bg-[#B6AA4E]">
+              <button disabled={submitting} className="h-11 w-full rounded-full bg-white px-5 text-sm font-bold text-[#002358] transition hover:bg-[#B6AA4E] disabled:opacity-60">
                 {t("subscribe") || "Subscribe"}
               </button>
+              {subscribeError && <p role="alert" className="text-xs text-red-200">{subscribeError}</p>}
               {subscribed && (
                 <p role="status" className="text-xs text-[#D8D18D]">
                   {t("newsletterThanks" as never) ||

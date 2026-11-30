@@ -1,12 +1,13 @@
-﻿"use client";
+"use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Compass, Grid2X2, Map, Sparkles } from "lucide-react";
 
 import { useLanguage } from "@/context/language-context";
-import { destinations } from "@/data/destinations";
+import type { Destination } from "@/types/destination";
+import { apiRequest } from "@/lib/api";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 
@@ -29,6 +30,10 @@ export default function ExplorePage() {
   const exploreLanguage = language as ExploreLanguage;
   const translations = exploreTranslations[exploreLanguage];
 
+  const [destinations, setDestinations] = useState<Destination[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  useEffect(() => { let active = true; apiRequest<any>("/explore").then((rows) => { if (!active) return; const list = Array.isArray(rows) ? rows : rows?.items ?? []; setDestinations(list.map((d: any) => { const byLocale = (locale: string) => d.translations?.find((x: any) => x.locale === locale) ?? d.translations?.[0] ?? {}; const en=byLocale("en"), ur=byLocale("ur"), ar=byLocale("ar"); const image=d.images?.[0]?.imageUrl ?? d.images?.[0]?.url ?? d.images?.[0]?.path ?? "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"; const lat=Number(d.latitude??0), lng=Number(d.longitude??0); return { id:d.id, slug:d.slug, region:(String(d.region??"asia").toLowerCase().replace(/[^a-z]/g,"")), countryCode:d.countryCode??"", image, imageAlt:{en:en.name??d.country,ur:ur.name??d.country,ar:ar.name??d.country}, priceFromPKR:Number(d.packages?.[0]?.basePrice??0), tripTypes:Array.from(new Set<string>((d.packages??[]).map((p:any)=>String(p.type??"adventure").toLowerCase()))).filter((x)=>["beach","adventure","cultural","honeymoon","family"].includes(x)) as any, bestSeasons:String(d.bestSeason??"").toLowerCase().split(/[ ,·]+/).filter((x:string)=>["winter","spring","summer","autumn"].includes(x)) as any, visaCategory:"visa-assistance", coordinates:{lat,lng}, featured:!!d.isFeatured, content:{en:{name:en.name??d.country,country:d.country,tagline:en.summary??"Explore with Safarnama",description:en.description??""},ur:{name:ur.name??en.name??d.country,country:d.country,tagline:ur.summary??en.summary??"",description:ur.description??en.description??""},ar:{name:ar.name??en.name??d.country,country:d.country,tagline:ar.summary??en.summary??"",description:ar.description??en.description??""}}} as Destination; })); }).catch((e) => { if(active) setLoadError(e instanceof Error ? e.message : "Unable to load destinations."); }).finally(() => { if(active) setLoading(false); }); return () => { active = false; }; }, []);
   const [searchQuery, setSearchQuery] = useState("");
   const [view, setView] = useState<"grid" | "map">("grid");
   const [visibleCount, setVisibleCount] = useState(6);
@@ -254,7 +259,7 @@ export default function ExplorePage() {
             </button>
           </div>
 
-          {view === "grid" ? (
+          {loading ? <div className="rounded-2xl bg-slate-50 p-12 text-center text-sm text-slate-500">Loading published destinations…</div> : loadError ? <div role="alert" className="rounded-2xl bg-red-50 p-6 text-sm text-red-700">{loadError}</div> : view === "grid" ? (
             <ExploreGrid
               destinations={visibleDestinations}
               language={exploreLanguage}
